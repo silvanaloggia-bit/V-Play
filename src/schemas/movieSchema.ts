@@ -1,5 +1,10 @@
 import { z } from 'zod'
 
+export const RELEASE_YEAR_MIN = 1888
+export const RELEASE_YEAR_MAX = new Date().getFullYear() + 2
+export const DESCRIPTION_MIN_LENGTH = 20
+export const DESCRIPTION_MAX_LENGTH = 500
+export const MOVIE_NAME_MAX_LENGTH = 100
 const optionalPositiveInteger = z.string().trim().refine(
   (value) => value === '' || (/^\d+$/.test(value) && Number(value) > 0),
   { message: 'Ingresá un número entero mayor a 0.' },
@@ -8,8 +13,10 @@ const optionalPositiveInteger = z.string().trim().refine(
 const optionalYear = z.string().trim().refine(
   (value) =>
     value === '' ||
-    (/^\d+$/.test(value) && Number(value) >= 1888 && Number(value) <= 2100),
-  { message: 'Ingresá un año entre 1888 y 2100.' },
+    (/^\d+$/.test(value) &&
+      Number(value) >= RELEASE_YEAR_MIN &&
+      Number(value) <= RELEASE_YEAR_MAX),
+  { message: `Ingresá un año entre ${RELEASE_YEAR_MIN} y ${RELEASE_YEAR_MAX}.` },
 )
 
 const optionalRating = z.string().trim().refine(
@@ -24,8 +31,15 @@ export const movieSchema = z.object({
     .string()
     .trim()
     .min(1, 'El nombre es obligatorio.')
-    .max(100, 'El nombre no puede superar los 100 caracteres.'),
-  description: z.string().trim(),
+    .max(
+      MOVIE_NAME_MAX_LENGTH,
+      `El nombre no puede superar los ${MOVIE_NAME_MAX_LENGTH} caracteres.`,
+    ),
+  description: z
+    .string()
+    .trim()
+    .min(DESCRIPTION_MIN_LENGTH, `La descripción necesita al menos ${DESCRIPTION_MIN_LENGTH} caracteres.`)
+    .max(DESCRIPTION_MAX_LENGTH, `La descripción puede tener hasta ${DESCRIPTION_MAX_LENGTH} caracteres.`),
   type: z.enum(['pelicula', 'serie']),
   category: z.string().trim().min(1, 'Elegí una categoría.'),
   imageUrl: z.string().trim().min(1, 'La imagen es obligatoria.'),
