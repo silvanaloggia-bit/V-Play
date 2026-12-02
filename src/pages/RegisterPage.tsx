@@ -78,7 +78,7 @@ export default function RegisterPage() {
 
         <form onSubmit={submitRegister} noValidate>
           <div className="row">
-            <div className="col-md-6 mb-3">
+            <div className="col-md-6 mb-3 mb-lg-2">
               <label htmlFor="register-name" className="form-label login-label">
                 Nombre
               </label>
@@ -94,7 +94,7 @@ export default function RegisterPage() {
               {errors.name && <div className="login-error">{errors.name.message}</div>}
             </div>
             
-            <div className="col-md-6 mb-3">
+            <div className="col-md-6 mb-3 mb-lg-2">
               <label htmlFor="register-last-name" className="form-label login-label">
                 Apellido
               </label>
@@ -110,7 +110,7 @@ export default function RegisterPage() {
               {errors.lastName && <div className="login-error">{errors.lastName.message}</div>}
             </div>
 
-            <div className="col-12 mb-3">
+            <div className="col-12 mb-3 mb-lg-2">
               <label htmlFor="register-email" className="form-label login-label">
                 Correo electrónico
               </label>
@@ -126,7 +126,7 @@ export default function RegisterPage() {
               {errors.email && <div className="login-error">{errors.email.message}</div>}
             </div>
 
-            <div className="col-md-6 mb-3">
+            <div className="col-md-6 mb-3 mb-lg-2">
               <label htmlFor="register-password" className="form-label login-label">
                 Contraseña
               </label>
@@ -153,7 +153,7 @@ export default function RegisterPage() {
               {errors.password && <div className="login-error">{errors.password.message}</div>}
             </div>
 
-            <div className="col-md-6 mb-3">
+            <div className="col-md-6 mb-3 mb-lg-2">
               <label htmlFor="register-confirm-password" className="form-label login-label">
                 Repetir contraseña
               </label>
@@ -183,7 +183,7 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <div className="mb-3">
+          <div className="mb-3 mb-lg-2">
             <div className="form-check">
               <input
                 id="register-accept-terms"
