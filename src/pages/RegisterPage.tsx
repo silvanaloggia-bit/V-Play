@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate, useSearchParams } from 'react-router'
@@ -15,6 +16,8 @@ export default function RegisterPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const chosenPlan = plans.find((plan) => plan.id === searchParams.get('plan'))
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false)
 
   const {
     register,
@@ -54,6 +57,9 @@ export default function RegisterPage() {
   return (
     <main className="login-page">
       <div className="login-card register-card">
+        <Link to={chosenPlan ? '/suscripcion' : '/'} className="login-close" aria-label="Cerrar">
+          <i className="bi bi-x-lg" aria-hidden="true"></i>
+        </Link>
         <h1 className="login-title">
           Creá tu <span className="register-title-accent">cuenta</span>
         </h1>
@@ -124,15 +130,26 @@ export default function RegisterPage() {
               <label htmlFor="register-password" className="form-label login-label">
                 Contraseña
               </label>
-              <input
-                id="register-password"
-                type="password"
-                className="form-control login-input"
-                placeholder="Mínimo 8 caracteres"
-                autoComplete="new-password"
-                maxLength={PASSWORD_MAX_LENGTH}
-                {...register('password')}
-              />
+              <div className="login-password-field">
+                <input
+                  id="register-password"
+                  type={isPasswordVisible ? 'text' : 'password'}
+                  className="form-control login-input"
+                  placeholder="Mínimo 8 caracteres"
+                  autoComplete="new-password"
+                  maxLength={PASSWORD_MAX_LENGTH}
+                  {...register('password')}
+                />
+                <button
+                  type="button"
+                  className="login-password-toggle"
+                  aria-label={isPasswordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  aria-pressed={isPasswordVisible}
+                  onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+                >
+                  <i className={`bi ${isPasswordVisible ? 'bi-eye-slash' : 'bi-eye'}`} aria-hidden="true"></i>
+                </button>
+              </div>
               {errors.password && <div className="login-error">{errors.password.message}</div>}
             </div>
 
@@ -140,15 +157,26 @@ export default function RegisterPage() {
               <label htmlFor="register-confirm-password" className="form-label login-label">
                 Repetir contraseña
               </label>
-              <input
-                id="register-confirm-password"
-                type="password"
-                className="form-control login-input"
-                placeholder="Repetí la contraseña"
-                autoComplete="new-password"
-                maxLength={PASSWORD_MAX_LENGTH}
-                {...register('confirmPassword')}
-              />
+              <div className="login-password-field">
+                <input
+                  id="register-confirm-password"
+                  type={isConfirmPasswordVisible ? 'text' : 'password'}
+                  className="form-control login-input"
+                  placeholder="Repetí la contraseña"
+                  autoComplete="new-password"
+                  maxLength={PASSWORD_MAX_LENGTH}
+                  {...register('confirmPassword')}
+                />
+                <button
+                  type="button"
+                  className="login-password-toggle"
+                  aria-label={isConfirmPasswordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  aria-pressed={isConfirmPasswordVisible}
+                  onClick={() => setIsConfirmPasswordVisible(!isConfirmPasswordVisible)}
+                >
+                  <i className={`bi ${isConfirmPasswordVisible ? 'bi-eye-slash' : 'bi-eye'}`} aria-hidden="true"></i>
+                </button>
+              </div>
               {errors.confirmPassword && (
                 <div className="login-error">{errors.confirmPassword.message}</div>
               )}

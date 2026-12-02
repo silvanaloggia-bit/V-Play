@@ -14,6 +14,7 @@ const navigate = useNavigate()
 const [searchParams] = useSearchParams()
 const chosenPlan = plans.find((plan) => plan.id === searchParams.get('plan'))
 const [loginErrorMessage, setLoginErrorMessage] = useState('')
+const [isPasswordVisible, setIsPasswordVisible] = useState(false)
 const {
 register,
 handleSubmit,
@@ -39,6 +40,9 @@ if (loginResult === 'inactive') {
 return (
 <main className="login-page">
 <div className="login-card">
+<Link to={chosenPlan ? '/suscripcion' : '/'} className="login-close" aria-label="Cerrar">
+  <i className="bi bi-x-lg" aria-hidden="true"></i>
+</Link>
 <h1 className="login-title">Iniciar sesión</h1>
 <p className="login-subtitle">Ingresá con tu cuenta de V-Play.</p>
         <form onSubmit={submitLogin} noValidate>
@@ -62,15 +66,26 @@ return (
             <label htmlFor="login-password" className="form-label login-label">
               Contraseña
             </label>
-            <input
-              id="login-password"
-              type="password"
-              className="form-control login-input"
-              placeholder="Tu contraseña"
-              autoComplete="current-password"
-              maxLength={PASSWORD_MAX_LENGTH}
-              {...register('password', { onChange: () => setLoginErrorMessage('') })}
-            />
+            <div className="login-password-field">
+              <input
+                id="login-password"
+                type={isPasswordVisible ? 'text' : 'password'}
+                className="form-control login-input"
+                placeholder="Tu contraseña"
+                autoComplete="current-password"
+                maxLength={PASSWORD_MAX_LENGTH}
+                {...register('password', { onChange: () => setLoginErrorMessage('') })}
+              />
+              <button
+                type="button"
+                className="login-password-toggle"
+                aria-label={isPasswordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-pressed={isPasswordVisible}
+                onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+              >
+                <i className={`bi ${isPasswordVisible ? 'bi-eye-slash' : 'bi-eye'}`} aria-hidden="true"></i>
+              </button>
+            </div>
             {errors.password && <div className="login-error">{errors.password.message}</div>}
           </div>
 
