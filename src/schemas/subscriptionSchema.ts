@@ -1,5 +1,11 @@
 import { z } from 'zod'
-import { getCardDigits, isCardExpired, passesLuhnCheck } from '../utils/cardValidation'
+import {
+  CARD_MAX_YEARS_AHEAD,
+  getCardDigits,
+  isCardExpired,
+  isCardExpiryTooFar,
+  passesLuhnCheck,
+} from '../utils/cardValidation'
 import { NAME_MAX_LENGTH, nameCharactersMessage, namePattern } from './fieldRules'
 
 export const subscriptionSchema = z.object({
@@ -16,6 +22,10 @@ export const subscriptionSchema = z.object({
   cardExpiry: z
     .string()
     .regex(/^(0[1-9]|1[0-2])\/\d{2}$/, 'Usá el formato MM/AA.')
-    .refine((cardExpiry) => !isCardExpired(cardExpiry), 'La tarjeta está vencida.'),
+    .refine((cardExpiry) => !isCardExpired(cardExpiry), 'La tarjeta está vencida.')
+    .refine(
+      (cardExpiry) => !isCardExpiryTooFar(cardExpiry),
+      `El vencimiento no puede superar los ${CARD_MAX_YEARS_AHEAD} años.`,
+    ),
   cardCode: z.string().regex(/^\d{3}$/, 'El código tiene 3 números.'),
 })
