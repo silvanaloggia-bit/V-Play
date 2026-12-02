@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useSearchParams } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 import { contactSchema } from '../schemas/contactSchema'
+import { EMAIL_MAX_LENGTH } from '../schemas/fieldRules'
 import { contactService } from '../services/contactService'
 import type { ContactReason } from '../types/contact'
 import './Login.css'
@@ -124,7 +125,7 @@ export default function ContactPage() {
                   className="form-control login-input"
                   placeholder="tu@email.com"
                   autoComplete="email"
-                  maxLength={100}
+                  maxLength={EMAIL_MAX_LENGTH}
                   {...register('email')}
                 />
                 {errors.email && <div className="login-error">{errors.email.message}</div>}

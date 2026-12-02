@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from 'react-router'
+import { EMAIL_MAX_LENGTH, NAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from '../schemas/fieldRules'
 import { registerSchema, type RegisterFormData } from '../schemas/registerSchema'
 import { useAuth } from '../hooks/useAuth'
 import { authService } from '../services/authService'
@@ -72,7 +73,7 @@ export default function RegisterPage() {
                 className="form-control login-input"
                 placeholder="¿Cómo te llamamos?"
                 autoComplete="given-name"
-                maxLength={40}
+                maxLength={NAME_MAX_LENGTH}
                 {...register('name')}
               />
               {errors.name && <div className="login-error">{errors.name.message}</div>}
@@ -88,7 +89,7 @@ export default function RegisterPage() {
                 className="form-control login-input"
                 placeholder="Tu apellido"
                 autoComplete="family-name"
-                maxLength={40}
+                maxLength={NAME_MAX_LENGTH}
                 {...register('lastName')}
               />
               {errors.lastName && <div className="login-error">{errors.lastName.message}</div>}
@@ -104,7 +105,7 @@ export default function RegisterPage() {
                 className="form-control login-input"
                 placeholder="tu@email.com"
                 autoComplete="email"
-                maxLength={100}
+                maxLength={EMAIL_MAX_LENGTH}
                 {...register('email')}
               />
               {errors.email && <div className="login-error">{errors.email.message}</div>}
@@ -120,7 +121,7 @@ export default function RegisterPage() {
                 className="form-control login-input"
                 placeholder="Mínimo 8 caracteres"
                 autoComplete="new-password"
-                maxLength={32}
+                maxLength={PASSWORD_MAX_LENGTH}
                 {...register('password')}
               />
               {errors.password && <div className="login-error">{errors.password.message}</div>}
@@ -136,7 +137,7 @@ export default function RegisterPage() {
                 className="form-control login-input"
                 placeholder="Repetí la contraseña"
                 autoComplete="new-password"
-                maxLength={32}
+                maxLength={PASSWORD_MAX_LENGTH}
                 {...register('confirmPassword')}
               />
               {errors.confirmPassword && (

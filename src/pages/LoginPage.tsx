@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from 'react-router'
+import { EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH } from '../schemas/fieldRules'
 import { loginSchema } from '../schemas/loginSchema'
 import { useAuth } from '../hooks/useAuth'
 import { authService } from '../services/authService'
@@ -48,6 +49,7 @@ return (
               className="form-control login-input"
               placeholder="tu@email.com"
               autoComplete="email"
+              maxLength={EMAIL_MAX_LENGTH}
               {...register('email', { onChange: () => setLoginErrorMessage('') })}
             />
             {errors.email && <div className="login-error">{errors.email.message}</div>}
@@ -63,6 +65,7 @@ return (
               className="form-control login-input"
               placeholder="Tu contraseña"
               autoComplete="current-password"
+              maxLength={PASSWORD_MAX_LENGTH}
               {...register('password', { onChange: () => setLoginErrorMessage('') })}
             />
             {errors.password && <div className="login-error">{errors.password.message}</div>}

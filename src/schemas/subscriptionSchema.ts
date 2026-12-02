@@ -1,13 +1,14 @@
 import { z } from 'zod'
 import { getCardDigits, isCardExpired, passesLuhnCheck } from '../utils/cardValidation'
+import { NAME_MAX_LENGTH, nameCharactersMessage, namePattern } from './fieldRules'
 
 export const subscriptionSchema = z.object({
   cardHolder: z
     .string()
     .trim()
     .min(3, 'Ingresá el nombre como figura en la tarjeta.')
-    .max(40, 'El nombre puede tener hasta 40 caracteres.')
-    .regex(/^[\p{L} ]+$/u, 'El nombre solo puede tener letras.'),
+    .max(NAME_MAX_LENGTH, `El nombre puede tener hasta ${NAME_MAX_LENGTH} caracteres.`)
+    .regex(namePattern, nameCharactersMessage),
   cardNumber: z
     .string()
     .refine((cardNumber) => getCardDigits(cardNumber).length === 16, 'La tarjeta tiene 16 números.')
