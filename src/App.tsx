@@ -1,7 +1,9 @@
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router'
 import Footer from './components/Footer'
 import AppNavbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
+import RandomPickButton from './components/movies/RandomPickButton'
+import { useMovies } from './hooks/useMovies'
 import HomePage from './pages/HomePage'
 import AdminPage from './pages/AdminPage'
 import AdminTitlesPage from './pages/admin/AdminTitlesPage'
@@ -21,6 +23,12 @@ import ContactPage from './pages/ContactPage'
 
 
 export default function App() {
+  const { movies } = useMovies()
+  const { pathname } = useLocation()
+  const [searchParams] = useSearchParams()
+  const publishedMovies = movies.filter((movie) => movie.published)
+  const isRandomPickVisible = pathname === '/' && !searchParams.has('buscar') && publishedMovies.length > 0
+
   return (
     <>
       <ScrollToTop />
@@ -46,6 +54,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      {isRandomPickVisible && <RandomPickButton movies={publishedMovies} />}
       <Footer />
     </>
   )
