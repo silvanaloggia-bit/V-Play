@@ -3,7 +3,8 @@ import Modal from 'react-bootstrap/Modal'
 import { Link } from 'react-router'
 import { useAuth } from '../../hooks/useAuth'
 import type { Movie } from '../../types/movie'
-import { formatDate, getDateInDays } from '../../utils/formatDate'
+import { formatDate } from '../../utils/formatDate'
+import { hasActivePlan } from '../../utils/planStatus'
 import { formatTitleMeta } from '../../utils/movieMeta'
 import './RandomPickButton.css'
 
@@ -27,7 +28,7 @@ export default function RandomPickButton({ movies }: RandomPickButtonProps) {
   const [rollCount, setRollCount] = useState(0)
 
   const planEndDate = loggedUser?.planEndDate
-  const hasActivePlan = Boolean(loggedUser?.planId) && planEndDate !== undefined && planEndDate >= getDateInDays(0)
+  const isPlanActive = hasActivePlan(loggedUser)
 
   const idleMovies = [...movies, ...movies]
   const reelMovies: Movie[] = []
@@ -104,7 +105,7 @@ export default function RandomPickButton({ movies }: RandomPickButtonProps) {
             onClick={() => setIsOpen(true)}
           >
             <i className="bi bi-dice-5-fill" aria-hidden="true"></i>
-            {!hasActivePlan && (
+            {!isPlanActive && (
               <span className="random-pick__lock-badge">
                 <i className="bi bi-lock-fill" aria-hidden="true"></i>
               </span>
@@ -130,7 +131,7 @@ export default function RandomPickButton({ movies }: RandomPickButtonProps) {
 
         <Modal.Body className="random-pick__body">
           {!isResultVisible && (
-            <div className={hasActivePlan ? 'random-pick__window' : 'random-pick__window random-pick__window--locked'}>
+            <div className={isPlanActive ? 'random-pick__window' : 'random-pick__window random-pick__window--locked'}>
               {hasRolled ? (
                 <div key={rollCount} className="random-pick__reel" onAnimationEnd={() => setIsSpinning(false)}>
                   {reelMovies.map((reelMovie, reelPosition) => (
@@ -145,7 +146,7 @@ export default function RandomPickButton({ movies }: RandomPickButtonProps) {
                 </div>
               )}
 
-              {!hasActivePlan && (
+              {!isPlanActive && (
                 <span className="random-pick__lock">
                   <i className="bi bi-lock-fill" aria-hidden="true"></i>
                 </span>
@@ -153,7 +154,7 @@ export default function RandomPickButton({ movies }: RandomPickButtonProps) {
             </div>
           )}
 
-          {hasActivePlan && isResultVisible && (
+          {isPlanActive && isResultVisible && (
             <article className="random-pick__picked" aria-live="polite">
               <img src={pickedMovie.imageUrl} alt={pickedMovie.name} className="random-pick__picked-poster" />
               <div className="random-pick__picked-info">
@@ -187,10 +188,10 @@ export default function RandomPickButton({ movies }: RandomPickButtonProps) {
             </article>
           )}
 
-          {hasActivePlan && !isResultVisible && (
+          {isPlanActive && !isResultVisible && (
             <div className="random-pick__result" aria-live="polite">
               <p className="random-pick__message">
-                {isSpinning ? 'Rebobinando la cinta…' : 'Tocá el dado y VPLAY elige por vos.'}
+                {isSpinning ? 'Rebobinando la cinta⬦' : 'Tocá el dado y VPLAY elige por vos.'}
               </p>
               <button
                 type="button"
@@ -205,7 +206,7 @@ export default function RandomPickButton({ movies }: RandomPickButtonProps) {
             </div>
           )}
 
-          {!hasActivePlan && (
+          {!isPlanActive && (
             <div className="random-pick__result">
               <h3 className="random-pick__locked-title">El dado es para planes pagos</h3>
               <p className="random-pick__message">

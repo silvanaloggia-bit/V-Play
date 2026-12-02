@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { storageKey } from '../config/constants'
 import { authService, LOGGED_USER_CHANGE_EVENT } from '../services/authService'
 import type { User } from '../types/user'
+import { hasActivePlan } from '../utils/planStatus'
 
 function subscribeToLoggedUser(onLoggedUserChange: () => void): () => void {
   window.addEventListener(LOGGED_USER_CHANGE_EVENT, onLoggedUserChange)
@@ -16,11 +17,11 @@ export function useMyList() {
   const savedLoggedUser = useSyncExternalStore(subscribeToLoggedUser, readSavedLoggedUser)
   const loggedUser: User | null = savedLoggedUser ? JSON.parse(savedLoggedUser) : null
 
-  const isSubscriber = loggedUser?.role === 'subscriber'
+  const isPlanActive = hasActivePlan(loggedUser)
   const myListIds = loggedUser?.myListIds ? loggedUser.myListIds : []
 
   function toggleMyList(movieId: string): void {
-    if (!loggedUser) {
+    if (!loggedUser || !isPlanActive) {
       return
     }
 
@@ -31,5 +32,5 @@ export function useMyList() {
     authService.updateUser({ ...loggedUser, myListIds: updatedMyListIds })
   }
 
-  return { isSubscriber, myListIds, toggleMyList }
+  return { isLoggedIn: loggedUser !== null, isPlanActive, myListIds, toggleMyList }
 }
