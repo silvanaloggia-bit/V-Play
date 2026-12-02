@@ -1,5 +1,6 @@
 const CARD_NUMBER_LENGTH = 16
 const CARD_EXPIRY_LENGTH = 4
+export const CARD_MAX_YEARS_AHEAD = 10
 
 export function getCardDigits(cardText: string): string {
   return cardText.replace(/\D/g, '')
@@ -63,4 +64,11 @@ export function isCardExpired(cardExpiry: string): boolean {
     return true
   }
   return expiryYear === currentYear && expiryMonth < currentMonth
+}
+
+export function isCardExpiryTooFar(cardExpiry: string): boolean {
+  const expiryYear = Number(cardExpiry.split('/')[1])
+  const currentYear = new Date().getFullYear() % 100
+
+  return expiryYear > currentYear + CARD_MAX_YEARS_AHEAD
 }

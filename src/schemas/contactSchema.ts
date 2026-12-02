@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { emailField, nameCharactersMessage, namePattern } from './fieldRules'
 
 export const contactSchema = z.object({
   reason: z.enum(['plan', 'baja', 'tecnico', 'otro']),
@@ -6,14 +7,9 @@ export const contactSchema = z.object({
     .string()
     .trim()
     .min(2, 'Ingresá tu nombre.')
-    .max(60, 'El nombre puede tener hasta 60 caracteres.'),
-  email: z
-    .string()
-    .trim()
-    .min(1, 'Ingresá tu correo electrónico.')
-    .max(100, 'El correo electrónico puede tener hasta 100 caracteres.')
-    .toLowerCase()
-    .pipe(z.email('Ingresá un correo electrónico válido.')),
+    .max(60, 'El nombre puede tener hasta 60 caracteres.')
+    .regex(namePattern, nameCharactersMessage),
+  email: emailField,
   message: z
     .string()
     .trim()

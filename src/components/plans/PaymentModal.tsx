@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { NAME_MAX_LENGTH } from '../../schemas/fieldRules'
 import { subscriptionSchema } from '../../schemas/subscriptionSchema'
 import {
   formatCardExpiry,
@@ -39,7 +40,7 @@ export default function PaymentModal({
     handleSubmit,
     setValue,
     control,
-    formState: { errors },
+    formState: { errors, isSubmitted },
   } = useForm({
     resolver: zodResolver(subscriptionSchema),
     defaultValues: { cardHolder: cardHolderName, cardNumber: '', cardExpiry: '', cardCode: '' },
@@ -108,7 +109,7 @@ export default function PaymentModal({
                 className="form-control"
                 placeholder="Como figura en la tarjeta"
                 autoComplete="cc-name"
-                maxLength={40}
+                maxLength={NAME_MAX_LENGTH}
                 disabled={isProcessing}
                 {...register('cardHolder')}
               />
@@ -131,7 +132,10 @@ export default function PaymentModal({
                   autoComplete="cc-number"
                   disabled={isProcessing}
                   {...register('cardNumber', {
-                    onChange: (event) => setValue('cardNumber', formatCardNumber(event.target.value)),
+                    onChange: (event) =>
+                      setValue('cardNumber', formatCardNumber(event.target.value), {
+                        shouldValidate: isSubmitted,
+                      }),
                   })}
                 />
                 <span className="payment-modal__brand">{cardBrand}</span>
@@ -155,7 +159,10 @@ export default function PaymentModal({
                   autoComplete="cc-exp"
                   disabled={isProcessing}
                   {...register('cardExpiry', {
-                    onChange: (event) => setValue('cardExpiry', formatCardExpiry(event.target.value)),
+                    onChange: (event) =>
+                      setValue('cardExpiry', formatCardExpiry(event.target.value), {
+                        shouldValidate: isSubmitted,
+                      }),
                   })}
                 />
                 {errors.cardExpiry && (

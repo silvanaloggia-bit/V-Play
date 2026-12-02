@@ -1,11 +1,10 @@
 import { z } from 'zod'
+import { PASSWORD_MAX_LENGTH, emailField } from './fieldRules'
 
 export const loginSchema = z.object({
-  email: z
+  email: emailField,
+  password: z
     .string()
-    .trim()
-    .min(1, 'Ingresá tu correo electrónico.')
-    .toLowerCase()
-    .pipe(z.email('Ingresá un correo electrónico válido.')),
-  password: z.string().min(1, 'Ingresá tu contraseña.'),
+    .min(1, 'Ingresá tu contraseña.')
+    .max(PASSWORD_MAX_LENGTH, `La contraseña puede tener hasta ${PASSWORD_MAX_LENGTH} caracteres.`),
 })

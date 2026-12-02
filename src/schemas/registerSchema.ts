@@ -1,4 +1,11 @@
 import { z } from 'zod'
+import {
+  NAME_MAX_LENGTH,
+  PASSWORD_MAX_LENGTH,
+  emailField,
+  nameCharactersMessage,
+  namePattern,
+} from './fieldRules'
 
 export const registerSchema = z
   .object({
@@ -6,23 +13,19 @@ export const registerSchema = z
       .string()
       .trim()
       .min(2, 'Ingresá tu nombre.')
-      .max(40, 'El nombre puede tener hasta 40 caracteres.'),
-      lastName: z
-        .string()
-        .trim()
-        .min(2, 'Ingresá tu apellido.')
-        .max(40, 'El apellido puede tener hasta 40 caracteres.'),
-    email: z
+      .max(NAME_MAX_LENGTH, `El nombre puede tener hasta ${NAME_MAX_LENGTH} caracteres.`)
+      .regex(namePattern, nameCharactersMessage),
+    lastName: z
       .string()
       .trim()
-      .min(1, 'Ingresá tu correo electrónico.')
-      .max(100, 'El correo electrónico puede tener hasta 100 caracteres.')
-      .toLowerCase()
-      .pipe(z.email('Ingresá un correo electrónico válido.')),
+      .min(2, 'Ingresá tu apellido.')
+      .max(NAME_MAX_LENGTH, `El apellido puede tener hasta ${NAME_MAX_LENGTH} caracteres.`)
+      .regex(namePattern, nameCharactersMessage),
+    email: emailField,
     password: z
       .string()
       .min(8, 'La contraseña debe tener al menos 8 caracteres.')
-      .max(32, 'La contraseña puede tener hasta 32 caracteres.'),
+      .max(PASSWORD_MAX_LENGTH, `La contraseña puede tener hasta ${PASSWORD_MAX_LENGTH} caracteres.`),
     confirmPassword: z.string().min(1, 'Repetí la contraseña.'),
     acceptTerms: z
       .boolean()
