@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
+import { plans } from '../data/initialData'
 import { EMAIL_MAX_LENGTH, NAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from '../schemas/fieldRules'
 import { registerSchema, type RegisterFormData } from '../schemas/registerSchema'
 import { useAuth } from '../hooks/useAuth'
@@ -12,6 +13,8 @@ import './Register.css'
 export default function RegisterPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const chosenPlan = plans.find((plan) => plan.id === searchParams.get('plan'))
 
   const {
     register,
@@ -45,7 +48,7 @@ export default function RegisterPage() {
 
     authService.registerUser(newUser)
     login(email, registerData.password)
-    navigate('/suscripcion')
+    navigate(chosenPlan ? `/suscripcion?plan=${chosenPlan.id}` : '/')
   })
 
   return (
@@ -56,9 +59,15 @@ export default function RegisterPage() {
         </h1>
         <p className="register-plan-note">
           <i className="bi bi-film" aria-hidden="true"></i>
-          <span>
-            Crear la cuenta es <strong>gratis</strong>. Después elegís tu plan para empezar a ver.
-          </span>
+          {chosenPlan ? (
+            <span>
+              Elegiste el plan <strong>{chosenPlan.name}</strong>. Creá tu cuenta y seguí con el pago.
+            </span>
+          ) : (
+            <span>
+              Crear la cuenta es <strong>gratis</strong>. Después elegís tu plan para empezar a ver.
+            </span>
+          )}
         </p>
 
         <form onSubmit={submitRegister} noValidate>
@@ -170,7 +179,8 @@ export default function RegisterPage() {
         </form>
 
         <p className="login-register">
-          ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
+          ¿Ya tenés cuenta?{' '}
+          <Link to={chosenPlan ? `/login?plan=${chosenPlan.id}` : '/login'}>Iniciá sesión</Link>
         </p>
       </div>
     </main>
