@@ -2,7 +2,14 @@ import { useState, type FormEvent } from 'react'
 import Form from 'react-bootstrap/Form'
 import Modal from 'react-bootstrap/Modal'
 import { useCategories } from '../../../hooks/useCategories'
-import { getMovieFieldErrors, movieSchema } from '../../../schemas/movieSchema'
+import {
+  DESCRIPTION_MAX_LENGTH,
+  MOVIE_NAME_MAX_LENGTH,
+  RELEASE_YEAR_MAX,
+  RELEASE_YEAR_MIN,
+  getMovieFieldErrors,
+  movieSchema,
+} from '../../../schemas/movieSchema'
 import type { TmdbPicked } from '../../../services/tmdbService'
 import type { Category, Movie, MovieType } from '../../../types/movie'
 import ImagePickerModal from './ImagePickerModal'
@@ -122,6 +129,7 @@ export default function MovieFormModal({
   const errors = parsed.success ? {} : getMovieFieldErrors(parsed.error)
 
   const nameError = submitted && Boolean(errors.name)
+  const descriptionError = submitted && Boolean(errors.description)
   const categoryError = submitted && Boolean(errors.category)
   const imageError = submitted && Boolean(errors.imageUrl)
   const durationError = submitted && Boolean(errors.duration)
@@ -197,10 +205,11 @@ export default function MovieFormModal({
               value={values.name}
               onChange={(event) => update('name', event.target.value)}
               isInvalid={nameError}
+              maxLength={MOVIE_NAME_MAX_LENGTH}
             />
             {nameError && (
               <Form.Control.Feedback type="invalid">
-                El nombre es obligatorio.
+                {errors.name}
               </Form.Control.Feedback>
             )}
           </Form.Group>
@@ -212,8 +221,17 @@ export default function MovieFormModal({
               rows={3}
               value={values.description}
               onChange={(event) => update('description', event.target.value)}
+              isInvalid={descriptionError}
+              maxLength={DESCRIPTION_MAX_LENGTH}
             />
-            <Form.Text>{values.description.length} caracteres</Form.Text>
+            {descriptionError && (
+              <Form.Control.Feedback type="invalid">
+                {errors.description}
+              </Form.Control.Feedback>
+            )}
+            <Form.Text>
+              {values.description.length}/{DESCRIPTION_MAX_LENGTH} caracteres
+            </Form.Text>
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="movie-type">
@@ -323,8 +341,8 @@ export default function MovieFormModal({
                 <Form.Label>Año</Form.Label>
                 <Form.Control
                   type="number"
-                  min={1888}
-                  max={2100}
+                  min={RELEASE_YEAR_MIN}
+                  max={RELEASE_YEAR_MAX}
                   step={1}
                   placeholder="Ej. 2024"
                   value={values.releaseYear}
@@ -333,7 +351,7 @@ export default function MovieFormModal({
                 />
                 {releaseYearError && (
                   <Form.Control.Feedback type="invalid">
-                    Ingresá un año entre 1888 y 2100.
+                    {errors.releaseYear}
                   </Form.Control.Feedback>
                 )}
               </Form.Group>
