@@ -29,16 +29,13 @@
   transition: color 0.2s;
 }
 
-.main-navbar .navbar-nav .navbar-top-link {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.2rem;
-  text-transform: none;
-  letter-spacing: 0.02em;
-}
-
 .main-navbar--over-hero .navbar-nav .nav-link {
   color: var(--color-text-base);
   text-shadow: 0 1px 6px color-mix(in srgb, var(--color-bg) 80%, transparent);
+}
+
+.main-navbar .navbar-nav .navbar-top-link {
+  color: var(--color-accent);
 }
 
 

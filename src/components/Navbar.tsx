@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Button from 'react-bootstrap/Button'
 import Container from 'react-bootstrap/Container'
 import Nav from 'react-bootstrap/Nav'
@@ -25,8 +25,10 @@ const { categories } = useCategories()
 const isStaff = loggedUser?.role === 'admin' || loggedUser?.role === 'editor'
 const isSubscriber = loggedUser?.role === 'subscriber'
 const userPlan = plans.find((plan) => plan.id === loggedUser?.planId)
-const { pathname } = useLocation()
+const { pathname, hash } = useLocation()
 const [isPageScrolled, setIsPageScrolled] = useState(window.scrollY > SCROLL_TO_DARKEN_NAVBAR)
+const [isMenuOpen, setIsMenuOpen] = useState(false)
+const isGoingToSection = useRef(false)
 const isOverHero = pathname === '/' && !isPageScrolled
 
 useEffect(() => {
@@ -42,25 +44,39 @@ function handleLogout(): void {
 logout()
 navigate('/')
 }
+
+function handleLinkClick(): void {
+  isGoingToSection.current = isMenuOpen
+  setIsMenuOpen(false)
+}
+
+function handleMenuClosed(): void {
+  if (!isGoingToSection.current) return
+  isGoingToSection.current = false
+
+  const section = hash ? document.getElementById(hash.slice(1)) : null
+  section?.scrollIntoView({ behavior: 'instant' })
+}
 return (
-<Navbar expand="xl" sticky="top" className={isOverHero ? 'main-navbar main-navbar--over-hero' : 'main-navbar'}>
+<Navbar expand="xl" sticky="top" expanded={isMenuOpen} onToggle={setIsMenuOpen} className={isOverHero ? 'main-navbar main-navbar--over-hero' : 'main-navbar'}>
 <Container fluid>
 <Navbar.Brand as={Link} to="/">
 <img src={vplayLogo} alt="VPLAY" className="navbar-logo" />
 </Navbar.Brand>
         <Navbar.Toggle aria-controls="mainNavbar" />
 
-        <Navbar.Collapse id="mainNavbar">
+        <Navbar.Collapse id="mainNavbar" onExited={handleMenuClosed}>
           <Nav className="mx-auto my-2 my-xl-0">
-            <Nav.Link as={Link} to="/">
+            <Nav.Link as={Link} to="/" onClick={handleLinkClick}>
               Inicio
             </Nav.Link>
 
-           <Nav.Link as={Link} to="/#categoria-top-5-peliculas" className="navbar-top-link">
+            <Nav.Link as={Link} to="/#categoria-top-5-peliculas" className="navbar-top-link" onClick={handleLinkClick}>
+              <i className="bi bi-trophy me-1" aria-hidden="true"></i>
               Top V-Play
             </Nav.Link>
             {isSubscriber && (
-              <Nav.Link as={Link} to="/mi-lista">
+              <Nav.Link as={Link} to="/mi-lista" onClick={handleLinkClick}>
                 <i className="bi bi-bookmark-heart me-1" aria-hidden="true"></i>
                 Mi lista
               </Nav.Link>
@@ -73,6 +89,7 @@ return (
                   key={category.id}
                   as={Link}
                   to={`/#categoria-${slugify(category.name)}`}
+                  onClick={handleLinkClick}
                 >
                   {category.name}
                 </NavDropdown.Item>
