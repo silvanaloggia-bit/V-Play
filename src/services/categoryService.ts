@@ -1,5 +1,6 @@
 import { storageKey } from '../config/constants'
 import type { Category } from '../types/category'
+import { normalizeForSearch } from '../utils/search'
 import { slugify } from '../utils/slugify'
 
 const seedCategories: Category[] = [
@@ -9,14 +10,6 @@ const seedCategories: Category[] = [
   { id: slugify('Terror'), name: 'Terror' },
   { id: slugify('Ciencia ficción'), name: 'Ciencia ficción' },
 ]
-
-function normalizeName(name: string): string {
-  return name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-}
 
 function isCategory(value: unknown): value is Category {
   if (typeof value !== 'object' || value === null) return false
@@ -37,7 +30,7 @@ function getSeededCategories(): Category[] {
 }
 
 export const categoryService = {
-  normalizeName,
+  normalizeName: normalizeForSearch,
 
   getCategories(): Category[] {
     const stored = localStorage.getItem(storageKey.categories)

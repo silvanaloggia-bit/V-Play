@@ -8,18 +8,11 @@ import { useCategories } from '../hooks/useCategories'
 import { useDebouncedText } from '../hooks/useDebouncedText'
 import { useMovies } from '../hooks/useMovies'
 import { useTops } from '../hooks/useTops'
+import { normalizeText, sortByRelevance } from '../utils/search'
 import './HomePage.css'
 
 const SEARCH_DELAY_IN_MILLISECONDS = 400
 const SUGGESTION_COUNT = 6
-
-function normalizeText(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-}
 
 export default function HomePage() {
   const { movies } = useMovies()
@@ -31,8 +24,9 @@ export default function HomePage() {
   const searchText = searchParams.get('buscar') ?? ''
   const debouncedSearchText = useDebouncedText(searchText, SEARCH_DELAY_IN_MILLISECONDS)
   const normalizedSearchText = normalizeText(debouncedSearchText)
-  const searchResults = publishedMovies.filter((movie) =>
-    normalizeText(movie.name).includes(normalizedSearchText),
+  const searchResults = sortByRelevance(
+    publishedMovies.filter((movie) => normalizeText(movie.name).includes(normalizedSearchText)),
+    normalizedSearchText,
   )
   const [featuredResult, ...otherResults] = searchResults
   const suggestedMovies = publishedMovies.slice(0, SUGGESTION_COUNT)
