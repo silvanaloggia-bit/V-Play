@@ -4,6 +4,7 @@ import Modal from 'react-bootstrap/Modal'
 import type { Category } from '../../../types/category'
 import './CategoryFormModal.css'
 
+const CATEGORY_NAME_MAX_LENGTH = 30
 interface CategoryFormModalProps {
   category: Category | null
   onClose: () => void
@@ -20,14 +21,16 @@ export default function CategoryFormModal({
   const [saveError, setSaveError] = useState<string | null>(null)
 
   const editing = Boolean(category)
-  const nameError = submitted && name.trim() === ''
+  const isNameEmpty = name.trim() === ''
+  const isNameTooLong = name.trim().length > CATEGORY_NAME_MAX_LENGTH
+  const nameError = submitted && (isNameEmpty || isNameTooLong)
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
     setSubmitted(true)
     setSaveError(null)
 
-    if (name.trim() === '') return
+    if (isNameEmpty || isNameTooLong) return
 
     const error = onSave(name)
     if (error) {
@@ -61,10 +64,13 @@ export default function CategoryFormModal({
               }}
               isInvalid={nameError || saveError !== null}
               placeholder="Ej. Aventura"
+              maxLength={CATEGORY_NAME_MAX_LENGTH}
             />
             {nameError && (
               <Form.Control.Feedback type="invalid">
-                El nombre es obligatorio.
+                {isNameEmpty
+                  ? 'El nombre es obligatorio.'
+                  : `El nombre puede tener hasta ${CATEGORY_NAME_MAX_LENGTH} caracteres.`}
               </Form.Control.Feedback>
             )}
           </Form.Group>
