@@ -8,6 +8,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { plans } from '../data/initialData'
 import { useAuth } from '../hooks/useAuth'
 import { useCategories } from '../hooks/useCategories'
+import { hasActivePlan } from '../utils/planStatus'
 import { slugify } from '../utils/slugify'
 import SearchBar from './movies/SearchBar'
 import vplayLogo from '../assets/images/logo/vplay-logo-navbar.svg'
@@ -25,6 +26,7 @@ const { categories } = useCategories()
 const isStaff = loggedUser?.role === 'admin' || loggedUser?.role === 'editor'
 const isSubscriber = loggedUser?.role === 'subscriber'
 const userPlan = plans.find((plan) => plan.id === loggedUser?.planId)
+const isPlanActive = hasActivePlan(loggedUser)
 const { pathname, hash } = useLocation()
 const [isPageScrolled, setIsPageScrolled] = useState(window.scrollY > SCROLL_TO_DARKEN_NAVBAR)
 const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -43,6 +45,13 @@ useEffect(() => {
 function handleLogout(): void {
 logout()
 navigate('/')
+}
+
+function getPlanLabel(): string {
+  if (!loggedUser) return ''
+  if (!isSubscriber) return roleLabels[loggedUser.role]
+  if (!userPlan) return 'Plan Free'
+  return isPlanActive ? `Plan ${userPlan.name}` : 'Plan vencido'
 }
 
 function handleLinkClick(): void {
@@ -75,7 +84,7 @@ return (
               <i className="bi bi-trophy me-1" aria-hidden="true"></i>
               Top V-Play
             </Nav.Link>
-            {isSubscriber && (
+            {isPlanActive && (
               <Nav.Link as={Link} to="/mi-lista" onClick={handleLinkClick}>
                 <i className="bi bi-bookmark-heart me-1" aria-hidden="true"></i>
                 Mi lista
@@ -128,7 +137,7 @@ return (
                   <div className="navbar-user-text">
                     <span className="navbar-user-name">Hola, {loggedUser.name}</span>
                     <span className="navbar-user-plan">
-                    {userPlan ? `Plan ${userPlan.name}` : isSubscriber ? 'Plan Free' : roleLabels[loggedUser.role]}
+                    {getPlanLabel()}
                     </span>
                   </div>
                   {isSubscriber && (

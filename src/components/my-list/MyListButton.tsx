@@ -7,9 +7,9 @@ interface MyListButtonProps {
 }
 
 export default function MyListButton({ movieId, movieName }: MyListButtonProps) {
-  const { isSubscriber, myListIds, toggleMyList } = useMyList()
+  const { isPlanActive, myListIds, toggleMyList } = useMyList()
 
-  if (!isSubscriber) {
+  if (!isPlanActive) {
     return null
   }
 
