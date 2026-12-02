@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
+import { plans } from '../data/initialData'
 import { EMAIL_MAX_LENGTH, PASSWORD_MAX_LENGTH } from '../schemas/fieldRules'
 import { loginSchema } from '../schemas/loginSchema'
 import { useAuth } from '../hooks/useAuth'
@@ -10,6 +11,8 @@ import './Login.css'
 export default function LoginPage() {
 const { login } = useAuth()
 const navigate = useNavigate()
+const [searchParams] = useSearchParams()
+const chosenPlan = plans.find((plan) => plan.id === searchParams.get('plan'))
 const [loginErrorMessage, setLoginErrorMessage] = useState('')
 const {
 register,
@@ -31,7 +34,7 @@ if (loginResult === 'inactive') {
       navigate('/admin')
       return
     }
-    navigate('/')
+    navigate(chosenPlan ? `/suscripcion?plan=${chosenPlan.id}` : '/')
 })
 return (
 <main className="login-page">
@@ -82,7 +85,8 @@ return (
         </form>
   
         <p className="login-register">
-          ¿No tenés cuenta? <Link to="/registro">Registrate gratis</Link>
+          ¿No tenés cuenta?{' '}
+          <Link to={chosenPlan ? `/registro?plan=${chosenPlan.id}` : '/registro'}>Registrate gratis</Link>
         </p>
       </div>
     </main>

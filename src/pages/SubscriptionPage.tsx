@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import PaymentModal from '../components/plans/PaymentModal'
 import PlanCard from '../components/plans/PlanCard'
 import VplayIntro from '../components/plans/VplayIntro'
@@ -8,6 +8,7 @@ import { plans } from '../data/initialData'
 import { useAuth } from '../hooks/useAuth'
 import { authService } from '../services/authService'
 import { formatDate, getDateInDays } from '../utils/formatDate'
+import { hasActivePlan } from '../utils/planStatus'
 import './SubscriptionPage.css'
 
 const PLAN_DURATION_DAYS = 30
@@ -22,24 +23,34 @@ const includedBenefits = [
 export default function SubscriptionPage() {
   const { loggedUser } = useAuth()
   const navigate = useNavigate()
-  const [planToPayId, setPlanToPayId] = useState('')
-  const [isIntroVisible, setIsIntroVisible] = useState(false)
+  const [searchParams] = useSearchParams()
   const isSubscriber = loggedUser?.role === 'subscriber'
+  const isPlanActive = hasActivePlan(loggedUser)
   const currentPlan = plans.find((plan) => plan.id === loggedUser?.planId)
+  const chosenPlan = plans.find((plan) => plan.id === searchParams.get('plan'))
+  const [planToPayId, setPlanToPayId] = useState(() =>
+    chosenPlan && isSubscriber && !isPlanActive ? chosenPlan.id : '',
+  )
+  const [isIntroVisible, setIsIntroVisible] = useState(false)
   const planToPay = plans.find((plan) => plan.id === planToPayId)
   const mosaicPosters = Object.values(posters).slice(0, MOSAIC_POSTER_COUNT)
 
   function handleSelectPlan(planId: string): void {
     if (!loggedUser) {
-      navigate('/registro')
+      navigate(`/registro?plan=${planId}`)
       return
     }
 
-    if (!isSubscriber || currentPlan) {
+    if (!isSubscriber || isPlanActive) {
       return
     }
 
     setPlanToPayId(planId)
+  }
+
+  function handleClosePayment(): void {
+    setPlanToPayId('')
+    navigate('/suscripcion', { replace: true })
   }
 
   function handlePaymentApproved(): void {
@@ -75,7 +86,7 @@ export default function SubscriptionPage() {
           <h1 className="subscription-title">
             Elegí tu <span className="subscription-title-accent">plan</span>
           </h1>
-          {isSubscriber && currentPlan ? (
+          {isPlanActive ? (
             <Link to="/contacto?motivo=plan" className="subscription-contact-button">
               Cambiá o cancelá cuando quieras
               <i className="bi bi-arrow-right" aria-hidden="true"></i>
@@ -98,10 +109,17 @@ export default function SubscriptionPage() {
             </p>
           )}
 
-          {isSubscriber && currentPlan && (
+          {isPlanActive && currentPlan && (
             <p className="subscription-status">
               Tu plan actual: <strong>{currentPlan.name}</strong>
-              {loggedUser.planEndDate && ` · vence el ${formatDate(loggedUser.planEndDate)}`}
+              {loggedUser?.planEndDate && ` · vence el ${formatDate(loggedUser.planEndDate)}`}
+            </p>
+          )}
+
+          {isSubscriber && currentPlan && !isPlanActive && (
+            <p className="subscription-status">
+              Tu plan <strong>{currentPlan.name}</strong> venció
+              {loggedUser?.planEndDate && ` el ${formatDate(loggedUser.planEndDate)}`}. Elegí un plan para renovarlo.
             </p>
           )}
 
@@ -119,8 +137,8 @@ export default function SubscriptionPage() {
             <PlanCard
               key={plan.id}
               plan={plan}
-              isSelected={plan.id === loggedUser?.planId}
-              isLocked={isSubscriber && currentPlan !== undefined && plan.id !== currentPlan.id}
+              isSelected={isPlanActive && plan.id === loggedUser?.planId}
+              isLocked={isPlanActive && plan.id !== loggedUser?.planId}
               onSelectPlan={handleSelectPlan}
             />
           ))}
@@ -143,7 +161,7 @@ export default function SubscriptionPage() {
         <PaymentModal
           plan={planToPay}
           cardHolderName={`${loggedUser.name} ${loggedUser.lastName}`.trim()}
-          onClose={() => setPlanToPayId('')}
+          onClose={handleClosePayment}
           onPaymentApproved={handlePaymentApproved}
           onStartWatching={handleStartWatching}
         />
