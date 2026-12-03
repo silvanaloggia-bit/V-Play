@@ -242,3 +242,18 @@ gap: 12px;
 flex-grow: 1;
 }
 }
+@media (max-width: 575.98px) {
+.navbar-session {
+flex-wrap: wrap;
+}
+.navbar-session .navbar-user {
+flex-basis: 100%;
+}
+.navbar-session .navbar-user-text {
+min-width: 0;
+}
+.navbar-session .navbar-user-name {
+overflow: hidden;
+text-overflow: ellipsis;
+}
+}
