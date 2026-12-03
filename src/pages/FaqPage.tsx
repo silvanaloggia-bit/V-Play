@@ -71,7 +71,7 @@ const faqQuestions = [
     category: 'Ver títulos',
     question: '¿Cómo busco una película o serie?',
     answer: 'Escribí el nombre en el buscador de arriba y apretá Enter. El título aparece en grande, con su tráiler.',
-    linkLabel: 'Ver el Top V-Play',
+    linkLabel: 'Ver el Top VPLAY',
     linkPath: '/#categoria-top-5-peliculas',
   },
   {

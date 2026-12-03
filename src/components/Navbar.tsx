@@ -144,7 +144,7 @@ return (
 
             <Nav.Link as={Link} to="/#categoria-top-5-peliculas" className="navbar-top-link" onClick={handleLinkClick}>
               <i className="bi bi-trophy me-1" aria-hidden="true"></i>
-              Top V-Play
+              Top VPLAY
             </Nav.Link>
             {isPlanActive && (
               <Nav.Link as={Link} to="/mi-lista" onClick={handleLinkClick}>

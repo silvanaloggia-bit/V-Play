@@ -44,7 +44,7 @@ return (
   <i className="bi bi-x-lg" aria-hidden="true"></i>
 </Link>
 <h1 className="login-title">Iniciar sesión</h1>
-<p className="login-subtitle">Ingresá con tu cuenta de V-Play.</p>
+<p className="login-subtitle">Ingresá con tu cuenta de VPLAY.</p>
         <form onSubmit={submitLogin} noValidate>
           <div className="mb-3">
             <label htmlFor="login-email" className="form-label login-label">
