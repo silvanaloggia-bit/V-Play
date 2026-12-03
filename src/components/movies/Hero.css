@@ -1,5 +1,4 @@
 .hero-carousel {
-  --hero-arrow-width: 64px;
   --navbar-height: 75px;
   width: 100%;
   height: min(760px, 92vh);
@@ -172,8 +171,81 @@
   margin-bottom: 28px;
 }
 
-.hero-carousel .carousel-indicators {
-  display: none;
+.hero-banner {
+  --hero-arrow-width: 64px;
+  position: relative;
+}
+
+.hero-indicators {
+  position: absolute;
+  left: calc(var(--hero-arrow-width) + 2%);
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.hero-indicator {
+  position: relative;
+  width: 36px;
+  height: 4px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-text) 30%, transparent);
+  cursor: pointer;
+  transition: background-color 0.2s, width 0.2s;
+}
+
+.hero-indicator::before {
+  content: '';
+  position: absolute;
+  inset: -10px 0;
+}
+
+.hero-indicator:hover {
+  background-color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+
+.hero-indicator:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.hero-indicator--active {
+  width: 56px;
+  background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.hero-indicator__progress {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation-name: hero-indicator-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.hero-indicators--paused .hero-indicator__progress {
+  animation-play-state: paused;
+}
+
+@keyframes hero-indicator-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-indicator,
+  .hero-indicator__progress {
+    transition: none;
+    animation: none;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -185,6 +257,10 @@
 @media (min-width: 768px) {
   .hero-caption {
     padding-bottom: clamp(110px, 18vh, 170px);
+  }
+
+  .hero-indicators {
+    bottom: calc(var(--space-lg) + 24px);
   }
 }
 
