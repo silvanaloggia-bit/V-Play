@@ -17,6 +17,7 @@ export default function SearchBar() {
   return (
     <Form className="d-flex" role="search" onSubmit={(event) => event.preventDefault()}>
       <Form.Control
+        id="navbar-search-input"
         type="search"
         placeholder="Buscar película o serie"
         className="me-2 navbar-search-input"

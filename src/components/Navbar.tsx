@@ -32,6 +32,7 @@ const { pathname, hash } = useLocation()
 const [isPageScrolled, setIsPageScrolled] = useState(window.scrollY > SCROLL_TO_DARKEN_NAVBAR)
 const [isMenuOpen, setIsMenuOpen] = useState(false)
 const isGoingToSection = useRef(false)
+const isOpeningSearch = useRef(false)
 const isOverHero = pathname === '/' && !isPageScrolled
 
 useEffect(() => {
@@ -60,6 +61,25 @@ function handleLinkClick(): void {
   setIsMenuOpen(false)
 }
 
+function focusSearchInput(): void {
+  document.getElementById('navbar-search-input')?.focus()
+}
+
+function handleSearchButtonClick(): void {
+  if (isMenuOpen) {
+    focusSearchInput()
+    return
+  }
+  isOpeningSearch.current = true
+  setIsMenuOpen(true)
+}
+
+function handleMenuOpened(): void {
+  if (!isOpeningSearch.current) return
+  isOpeningSearch.current = false
+  focusSearchInput()
+}
+
 function handleMenuClosed(): void {
   if (!isGoingToSection.current) return
   isGoingToSection.current = false
@@ -74,6 +94,13 @@ return (
 <img src={vplayLogo} alt="VPLAY" className="navbar-logo" />
 </Navbar.Brand>
         <div className="navbar-mobile-actions d-flex d-xl-none">
+          <Button
+            className="navbar-icon-button"
+            aria-label="Buscar película o serie"
+            onClick={handleSearchButtonClick}
+          >
+            <i className="bi bi-search" aria-hidden="true"></i>
+          </Button>
           {loggedUser ? (
             <button
               type="button"
@@ -96,7 +123,7 @@ return (
         </div>
         <Navbar.Toggle aria-controls="mainNavbar" />
 
-        <Navbar.Collapse id="mainNavbar" onExited={handleMenuClosed}>
+        <Navbar.Collapse id="mainNavbar" onEntered={handleMenuOpened} onExited={handleMenuClosed}>
           <Nav className="mx-auto my-2 my-xl-0">
             <Nav.Link as={Link} to="/" onClick={handleLinkClick}>
               Inicio
