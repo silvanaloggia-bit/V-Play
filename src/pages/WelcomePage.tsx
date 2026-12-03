@@ -2,13 +2,16 @@ import { useEffect } from 'react'
 import { Link } from 'react-router'
 import welcomePhoto from '../assets/images/banners/bienvenida-negativos.webp'
 import vplayLogo from '../assets/images/logo/vplay-logo-navbar.svg'
-import { storageKey } from '../config/constants'
 import './WelcomePage.css'
 
-export default function WelcomePage() {
+interface WelcomePageProps {
+  onShown: () => void
+}
+
+export default function WelcomePage({ onShown }: WelcomePageProps) {
   useEffect(() => {
-    sessionStorage.setItem(storageKey.welcomeSeen, 'true')
-  }, [])
+    onShown()
+  }, [onShown])
 
   return (
     <main className="welcome">

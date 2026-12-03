@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router'
 import Footer from './components/Footer'
 import AppNavbar from './components/Navbar'
@@ -33,9 +34,16 @@ export default function App() {
   const publishedMovies = movies.filter((movie) => movie.published)
   const isRandomPickVisible = pathname === '/' && !searchParams.has('buscar') && publishedMovies.length > 0
   const isWelcomePage = pathname === '/bienvenida'
-  const hasSeenWelcome = sessionStorage.getItem(storageKey.welcomeSeen) === 'true'
+  const [hasSeenWelcome, setHasSeenWelcome] = useState(
+    () => sessionStorage.getItem(storageKey.welcomeSeen) === 'true',
+  )
   const isPlainHomeVisit = pathname === '/' && searchParams.toString() === '' && hash === ''
   const shouldShowWelcome = !loggedUser && !hasSeenWelcome && isPlainHomeVisit
+
+  function handleWelcomeShown(): void {
+    sessionStorage.setItem(storageKey.welcomeSeen, 'true')
+    setHasSeenWelcome(true)
+  }
 
   return (
     <>
@@ -43,7 +51,7 @@ export default function App() {
       {!isWelcomePage && <AppNavbar />}
       <Routes>
         <Route path="/" element={shouldShowWelcome ? <Navigate to="/bienvenida" replace /> : <HomePage />} />
-        <Route path="/bienvenida" element={<WelcomePage />} />
+        <Route path="/bienvenida" element={<WelcomePage onShown={handleWelcomeShown} />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/registro" element={<RegisterPage />} />
         <Route path="/suscripcion" element={<SubscriptionPage />} />
