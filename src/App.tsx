@@ -3,6 +3,8 @@ import Footer from './components/Footer'
 import AppNavbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
 import RandomPickButton from './components/movies/RandomPickButton'
+import { storageKey } from './config/constants'
+import { useAuth } from './hooks/useAuth'
 import { useMovies } from './hooks/useMovies'
 import HomePage from './pages/HomePage'
 import AdminPage from './pages/AdminPage'
@@ -20,21 +22,28 @@ import MyListPage from './pages/MyListPage'
 import TermsPage from './pages/TermsPage'
 import FaqPage from './pages/FaqPage'
 import ContactPage from './pages/ContactPage'
+import WelcomePage from './pages/WelcomePage'
 
 
 export default function App() {
   const { movies } = useMovies()
-  const { pathname } = useLocation()
+  const { loggedUser } = useAuth()
+  const { pathname, hash } = useLocation()
   const [searchParams] = useSearchParams()
   const publishedMovies = movies.filter((movie) => movie.published)
   const isRandomPickVisible = pathname === '/' && !searchParams.has('buscar') && publishedMovies.length > 0
+  const isWelcomePage = pathname === '/bienvenida'
+  const hasSeenWelcome = sessionStorage.getItem(storageKey.welcomeSeen) === 'true'
+  const isPlainHomeVisit = pathname === '/' && searchParams.toString() === '' && hash === ''
+  const shouldShowWelcome = !loggedUser && !hasSeenWelcome && isPlainHomeVisit
 
   return (
     <>
       <ScrollToTop />
-      <AppNavbar />
+      {!isWelcomePage && <AppNavbar />}
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={shouldShowWelcome ? <Navigate to="/bienvenida" replace /> : <HomePage />} />
+        <Route path="/bienvenida" element={<WelcomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/registro" element={<RegisterPage />} />
         <Route path="/suscripcion" element={<SubscriptionPage />} />
@@ -55,7 +64,7 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       {isRandomPickVisible && <RandomPickButton movies={publishedMovies} />}
-      <Footer />
+      {!isWelcomePage && <Footer />}
     </>
   )
 }
