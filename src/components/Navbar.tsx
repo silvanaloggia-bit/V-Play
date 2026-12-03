@@ -8,7 +8,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { plans } from '../data/initialData'
 import { useAuth } from '../hooks/useAuth'
 import { useCategories } from '../hooks/useCategories'
-import { hasActivePlan } from '../utils/planStatus'
+import { hasActivePlan, hasPlanNotice } from '../utils/planStatus'
 import { slugify } from '../utils/slugify'
 import SearchBar from './movies/SearchBar'
 import PlanNotificationBell from './PlanNotificationBell'
@@ -28,6 +28,7 @@ const isStaff = loggedUser?.role === 'admin' || loggedUser?.role === 'editor'
 const isSubscriber = loggedUser?.role === 'subscriber'
 const userPlan = plans.find((plan) => plan.id === loggedUser?.planId)
 const isPlanActive = hasActivePlan(loggedUser)
+const isShowingPlanNotice = hasPlanNotice(loggedUser)
 const { pathname, hash } = useLocation()
 const [isPageScrolled, setIsPageScrolled] = useState(window.scrollY > SCROLL_TO_DARKEN_NAVBAR)
 const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -126,7 +127,14 @@ return (
             </Button>
           )}
         </div>
-        <Navbar.Toggle aria-controls="mainNavbar" />
+        <Navbar.Toggle
+          aria-controls="mainNavbar"
+          label={isShowingPlanNotice ? 'Abrir el menú: tenés un aviso de tu plan' : 'Abrir el menú'}
+          className="navbar-menu-toggle"
+        >
+          <span className="navbar-toggler-icon"></span>
+          {isShowingPlanNotice && <span className="navbar-menu-dot" aria-hidden="true"></span>}
+        </Navbar.Toggle>
 
         <Navbar.Collapse id="mainNavbar" onEntered={handleMenuOpened} onExited={handleMenuClosed}>
           <Nav className="mx-auto my-2 my-xl-0">
