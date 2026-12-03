@@ -146,6 +146,18 @@
   }
 }
 
+@media (max-width: 1199.98px) {
+  .login-page {
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .login-page {
+    padding-top: 8vh;
+  }
+}
+
 .login-register {
   margin: var(--space-sm) 0 0;
   text-align: center;
