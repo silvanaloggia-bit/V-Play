@@ -1,0 +1,106 @@
+.plan-bell__toggle {
+  position: relative;
+}
+
+.plan-bell__toggle::after {
+  display: none;
+}
+
+.plan-bell__dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+  background-color: var(--color-error);
+}
+
+.main-navbar .plan-bell .plan-bell__menu {
+  width: 280px;
+  margin-top: var(--space-xs);
+  padding: 20px var(--space-sm) var(--space-sm);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+
+.plan-bell__title {
+  margin-bottom: 12px;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plan-bell__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.plan-bell__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.plan-bell__icon--warning {
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
+}
+
+.plan-bell__icon--expired {
+  background-color: color-mix(in srgb, var(--color-error) 18%, transparent);
+  color: var(--color-error);
+}
+
+.plan-bell__icon--ok {
+  background-color: color-mix(in srgb, var(--color-text) 10%, transparent);
+  color: var(--color-text-secondary);
+}
+
+.plan-bell__message {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.plan-bell__detail {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  white-space: normal;
+}
+
+.main-navbar .plan-bell__menu .plan-bell__action {
+  display: inline-block;
+  width: auto;
+  margin-top: var(--space-xs);
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.main-navbar .plan-bell__menu .plan-bell__action:hover,
+.main-navbar .plan-bell__menu .plan-bell__action:focus {
+  background-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+@media (max-width: 1199.98px) {
+  .main-navbar .plan-bell .plan-bell__menu {
+    width: min(280px, calc(100vw - 32px));
+  }
+}
