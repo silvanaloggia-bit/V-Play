@@ -8,7 +8,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { plans } from '../data/initialData'
 import { useAuth } from '../hooks/useAuth'
 import { useCategories } from '../hooks/useCategories'
-import { hasActivePlan } from '../utils/planStatus'
+import { hasActivePlan, hasPlanNotice } from '../utils/planStatus'
 import { slugify } from '../utils/slugify'
 import SearchBar from './movies/SearchBar'
 import PlanNotificationBell from './PlanNotificationBell'
@@ -28,10 +28,12 @@ const isStaff = loggedUser?.role === 'admin' || loggedUser?.role === 'editor'
 const isSubscriber = loggedUser?.role === 'subscriber'
 const userPlan = plans.find((plan) => plan.id === loggedUser?.planId)
 const isPlanActive = hasActivePlan(loggedUser)
+const isShowingPlanNotice = hasPlanNotice(loggedUser)
 const { pathname, hash } = useLocation()
 const [isPageScrolled, setIsPageScrolled] = useState(window.scrollY > SCROLL_TO_DARKEN_NAVBAR)
 const [isMenuOpen, setIsMenuOpen] = useState(false)
 const isGoingToSection = useRef(false)
+const isOpeningSearch = useRef(false)
 const isOverHero = pathname === '/' && !isPageScrolled
 
 useEffect(() => {
@@ -60,6 +62,25 @@ function handleLinkClick(): void {
   setIsMenuOpen(false)
 }
 
+function focusSearchInput(): void {
+  document.getElementById('navbar-search-input')?.focus()
+}
+
+function handleSearchButtonClick(): void {
+  if (isMenuOpen) {
+    focusSearchInput()
+    return
+  }
+  isOpeningSearch.current = true
+  setIsMenuOpen(true)
+}
+
+function handleMenuOpened(): void {
+  if (!isOpeningSearch.current) return
+  isOpeningSearch.current = false
+  focusSearchInput()
+}
+
 function handleMenuClosed(): void {
   if (!isGoingToSection.current) return
   isGoingToSection.current = false
@@ -73,9 +94,49 @@ return (
 <Navbar.Brand as={Link} to="/">
 <img src={vplayLogo} alt="VPLAY" className="navbar-logo" />
 </Navbar.Brand>
-        <Navbar.Toggle aria-controls="mainNavbar" />
+        <div className="navbar-mobile-actions d-flex d-xl-none">
+          {!isStaff && !isPlanActive && (
+            <Link to="/suscripcion" className="navbar-subscribe-pill" onClick={handleLinkClick}>
+              Suscribite
+            </Link>
+          )}
+          <Button
+            className="navbar-icon-button"
+            aria-label="Buscar película o serie"
+            onClick={handleSearchButtonClick}
+          >
+            <i className="bi bi-search" aria-hidden="true"></i>
+          </Button>
+          {loggedUser ? (
+            <button
+              type="button"
+              className="navbar-avatar navbar-avatar-button"
+              aria-label="Abrir el menú de tu cuenta"
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {loggedUser.name.charAt(0)}
+            </button>
+          ) : (
+            <Button
+              className="navbar-icon-button"
+              aria-label="Iniciar sesión"
+              onClick={() => navigate('/login')}
+            >
+              <i className="bi bi-person-fill" aria-hidden="true"></i>
+            </Button>
+          )}
+        </div>
+        <Navbar.Toggle
+          aria-controls="mainNavbar"
+          label={isShowingPlanNotice ? 'Abrir el menú: tenés un aviso de tu plan' : 'Abrir el menú'}
+          className="navbar-menu-toggle"
+        >
+          <span className="navbar-toggler-icon"></span>
+          {isShowingPlanNotice && <span className="navbar-menu-dot" aria-hidden="true"></span>}
+        </Navbar.Toggle>
 
-        <Navbar.Collapse id="mainNavbar" onExited={handleMenuClosed}>
+        <Navbar.Collapse id="mainNavbar" onEntered={handleMenuOpened} onExited={handleMenuClosed}>
           <Nav className="mx-auto my-2 my-xl-0">
             <Nav.Link as={Link} to="/" onClick={handleLinkClick}>
               Inicio
@@ -110,10 +171,14 @@ return (
           <div className="d-flex flex-column flex-xl-row align-items-xl-center gap-3">
            <SearchBar />
 
-            <div className="navbar-session">
+            <div className={loggedUser ? 'navbar-session' : 'navbar-session d-none d-xl-flex'}>
               {(!loggedUser || isSubscriber) && (
                 <Button
-                  className="navbar-subscribe-button flex-grow-1 flex-xl-grow-0"
+                  className={
+                    isPlanActive
+                      ? 'navbar-subscribe-button flex-grow-1 flex-xl-grow-0'
+                      : 'navbar-subscribe-button flex-grow-1 flex-xl-grow-0 d-none d-xl-inline-block'
+                  }
                   onClick={() => navigate('/suscripcion')}
                 >
                   Suscripción
@@ -152,7 +217,7 @@ return (
                 </div>
               ) : (
                 <Button
-                  className="navbar-icon-button"
+                  className="navbar-icon-button d-none d-xl-flex"
                   aria-label="Iniciar sesión"
                   onClick={() => navigate('/login')}
                 >

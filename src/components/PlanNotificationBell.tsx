@@ -3,10 +3,8 @@ import { Link } from 'react-router'
 import { plans } from '../data/initialData'
 import { useAuth } from '../hooks/useAuth'
 import { formatDate } from '../utils/formatDate'
-import { getDaysUntilPlanEnds, hasActivePlan } from '../utils/planStatus'
+import { PLAN_WARNING_DAYS, getDaysUntilPlanEnds, hasActivePlan, hasPlanNotice } from '../utils/planStatus'
 import './PlanNotificationBell.css'
-
-const PLAN_WARNING_DAYS = 7
 
 function getEndingSoonText(daysUntilPlanEnds: number): string {
   if (daysUntilPlanEnds === 0) return 'vence hoy'
@@ -22,7 +20,7 @@ export default function PlanNotificationBell() {
   const isPlanEndingSoon =
     isPlanActive && planEndDate !== undefined && getDaysUntilPlanEnds(planEndDate) <= PLAN_WARNING_DAYS
   const isPlanExpired = !isPlanActive && userPlan !== undefined
-  const hasNotice = isPlanEndingSoon || isPlanExpired
+  const hasNotice = hasPlanNotice(loggedUser)
 
   return (
     <Dropdown align="end" className="plan-bell">
