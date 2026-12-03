@@ -238,6 +238,50 @@ margin-right: 8px;
 width: 36px;
 height: 36px;
 }
+.navbar-subscribe-pill {
+display: inline-flex;
+align-items: center;
+height: 30px;
+padding: 0 12px;
+border: 1.5px solid var(--color-accent);
+border-radius: var(--radius-pill);
+color: var(--color-accent);
+font-size: 0.75rem;
+font-weight: 700;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+text-decoration: none;
+white-space: nowrap;
+transition: background-color 0.2s, color 0.2s;
+}
+.navbar-subscribe-pill:hover,
+.navbar-subscribe-pill:focus-visible {
+background-color: var(--color-accent);
+color: var(--color-on-accent);
+}
+@media (max-width: 399.98px) {
+.main-navbar .container-fluid {
+padding-left: 8px;
+padding-right: 8px;
+}
+.main-navbar .navbar-brand {
+margin-right: 0;
+}
+.main-navbar .navbar-logo {
+height: 30px;
+}
+.main-navbar .navbar-toggler {
+padding: 4px 6px;
+}
+.navbar-mobile-actions {
+gap: 6px;
+margin-right: 6px;
+}
+.navbar-subscribe-pill {
+padding: 0 8px;
+font-size: 0.7rem;
+}
+}
 .navbar-avatar-button {
 border: 0;
 padding: 0;

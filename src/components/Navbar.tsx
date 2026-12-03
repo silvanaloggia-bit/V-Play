@@ -94,6 +94,11 @@ return (
 <img src={vplayLogo} alt="VPLAY" className="navbar-logo" />
 </Navbar.Brand>
         <div className="navbar-mobile-actions d-flex d-xl-none">
+          {!isStaff && !isPlanActive && (
+            <Link to="/suscripcion" className="navbar-subscribe-pill" onClick={handleLinkClick}>
+              Suscribite
+            </Link>
+          )}
           <Button
             className="navbar-icon-button"
             aria-label="Buscar película o serie"
@@ -158,10 +163,14 @@ return (
           <div className="d-flex flex-column flex-xl-row align-items-xl-center gap-3">
            <SearchBar />
 
-            <div className="navbar-session">
+            <div className={loggedUser ? 'navbar-session' : 'navbar-session d-none d-xl-flex'}>
               {(!loggedUser || isSubscriber) && (
                 <Button
-                  className="navbar-subscribe-button flex-grow-1 flex-xl-grow-0"
+                  className={
+                    isPlanActive
+                      ? 'navbar-subscribe-button flex-grow-1 flex-xl-grow-0'
+                      : 'navbar-subscribe-button flex-grow-1 flex-xl-grow-0 d-none d-xl-inline-block'
+                  }
                   onClick={() => navigate('/suscripcion')}
                 >
                   Suscripción
