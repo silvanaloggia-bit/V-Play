@@ -11,6 +11,7 @@ import { useCategories } from '../hooks/useCategories'
 import { hasActivePlan } from '../utils/planStatus'
 import { slugify } from '../utils/slugify'
 import SearchBar from './movies/SearchBar'
+import PlanNotificationBell from './PlanNotificationBell'
 import vplayLogo from '../assets/images/logo/vplay-logo-navbar.svg'
 import './Navbar.css'
 const SCROLL_TO_DARKEN_NAVBAR = 40
@@ -140,11 +141,7 @@ return (
                     {getPlanLabel()}
                     </span>
                   </div>
-                  {isSubscriber && (
-                    <Button className="navbar-icon-button" aria-label="Notificaciones">
-                      <i className="bi bi-bell" aria-hidden="true"></i>
-                    </Button>
-                  )}
+                  {isSubscriber && <PlanNotificationBell />}
                   <Button
                     className="navbar-icon-button"
                     aria-label="Cerrar sesión"
