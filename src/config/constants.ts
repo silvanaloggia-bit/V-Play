@@ -5,5 +5,6 @@ export const storageKey = {
   tops: 'tops',
   categories: 'categories',
   contactMessages: 'contactMessages',
+  welcomeSeen: 'welcomeSeen',
 } as const
 
