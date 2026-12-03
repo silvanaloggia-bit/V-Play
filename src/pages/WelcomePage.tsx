@@ -20,7 +20,7 @@ export default function WelcomePage({ onShown }: WelcomePageProps) {
       <div className="welcome__shade"></div>
 
       <section className="welcome__content">
-        <img className="welcome__logo welcome__appear welcome__appear--first" src={vplayLogo} alt="VPlay" />
+        <img className="welcome__logo welcome__appear welcome__appear--first" src={vplayLogo} alt="VPLAY" />
         <p className="welcome__greeting welcome__appear welcome__appear--second">Bienvenido</p>
         <h1 className="welcome__title welcome__appear welcome__appear--third">
           Pelis y series <span>sin pausa</span>

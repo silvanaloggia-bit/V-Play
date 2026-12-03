@@ -5,7 +5,7 @@ import { formatTitleMeta } from '../../utils/movieMeta'
 import { slugify } from '../../utils/slugify'
 import './Hero.css'
 
-const BADGE = 'Destacadas en VPlay'
+const BADGE = 'Destacadas en VPLAY'
 
 export default function HeroBanner() {
   const { movies } = useMovies()
