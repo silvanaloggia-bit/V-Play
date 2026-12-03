@@ -73,6 +73,27 @@ return (
 <Navbar.Brand as={Link} to="/">
 <img src={vplayLogo} alt="VPLAY" className="navbar-logo" />
 </Navbar.Brand>
+        <div className="navbar-mobile-actions d-flex d-xl-none">
+          {loggedUser ? (
+            <button
+              type="button"
+              className="navbar-avatar navbar-avatar-button"
+              aria-label="Abrir el menú de tu cuenta"
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {loggedUser.name.charAt(0)}
+            </button>
+          ) : (
+            <Button
+              className="navbar-icon-button"
+              aria-label="Iniciar sesión"
+              onClick={() => navigate('/login')}
+            >
+              <i className="bi bi-person-fill" aria-hidden="true"></i>
+            </Button>
+          )}
+        </div>
         <Navbar.Toggle aria-controls="mainNavbar" />
 
         <Navbar.Collapse id="mainNavbar" onExited={handleMenuClosed}>
@@ -152,7 +173,7 @@ return (
                 </div>
               ) : (
                 <Button
-                  className="navbar-icon-button"
+                  className="navbar-icon-button d-none d-xl-flex"
                   aria-label="Iniciar sesión"
                   onClick={() => navigate('/login')}
                 >

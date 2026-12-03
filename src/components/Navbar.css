@@ -227,6 +227,26 @@ display: flex;
 align-items: center;
 gap: 12px;
 }
+.navbar-mobile-actions {
+align-items: center;
+gap: 8px;
+margin-left: auto;
+margin-right: 8px;
+}
+.navbar-mobile-actions .navbar-icon-button,
+.navbar-mobile-actions .navbar-avatar {
+width: 36px;
+height: 36px;
+}
+.navbar-avatar-button {
+border: 0;
+padding: 0;
+cursor: pointer;
+}
+.navbar-avatar-button:focus-visible {
+outline: 2px solid var(--color-accent);
+outline-offset: 2px;
+}
 @media (max-width: 1199.98px) {
 .navbar-session {
 justify-content: space-between;
